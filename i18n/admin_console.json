@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "key": "dashboard",
+      "translations": {
+        "en": "Admin console"
+      }
+    },
+    {
+      "key": "back",
+      "translations": {
+        "en": "Back"
+      }
+    },
+    {
+      "key": "empty",
+      "translations": {
+        "en": "No tools are assigned to your account."
+      }
+    }
+  ]
+}

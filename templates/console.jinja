@@ -1,0 +1,10 @@
+{% include "widgets.jinja" %}<!doctype html>
+<html lang="{{ locale }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title><link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-widgets/assets/widgets.css'] or '/_ttrek/widgets/widgets.css' }}"><link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-admin-console/assets/console.css'] or console_base ~ '/_assets/console.css' }}"><script type="module" src="{{ ttrek_cdn['ttrek-web-widgets/assets/widgets.js'] or '/_ttrek/widgets/widgets.js' }}"></script></head>
+<body class="ttrek-console"><main><nav><a href="{{ back }}"><span aria-hidden="true">←</span> {{ widget("admin_console:back") }}</a></nav>
+<header class="console-heading"><h1>{{ title }}</h1>
+</header>
+{% if detail %}<div class="console-detail">{% include "widgets/collection.jinja" %}</div>
+{% elif widget_order %}{% include "widgets/grid.jinja" %}
+{% else %}<p>{{ widget("admin_console:empty") }}</p>{% endif %}
+</main><footer>{% include "i18n-edit.jinja" %}</footer></body></html>

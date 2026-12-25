@@ -1,0 +1,112 @@
+{
+  "format": "ttrek-web-app/1",
+  "package": "ttrek-web-admin-console",
+  "assetBundles": ["drag-and-drop"],
+  "summary": "Role-specific dashboards composed from mounted widgets and application routes.",
+  "mount": {
+    "native": true,
+    "command": "::ttrek::web::console::mount",
+    "prefix": {
+      "option": "-prefix",
+      "default": "/admin",
+      "allowRoot": false
+    },
+    "docs": "README.md",
+    "requires": [
+      "ttrek-web-user"
+    ],
+    "instances": true
+  },
+  "inputs": {
+    "settings.entry_permission": {
+      "type": "string",
+      "default": "admin_dashboard.manage",
+      "summary": "Live grant required to enter this console."
+    },
+    "settings.title_key": {
+      "type": "string",
+      "default": "admin_console:dashboard",
+      "summary": "Catalog and key for this console\u2019s title."
+    }
+  },
+  "router": {
+    "engine": "tpathexp",
+    "strict": true
+  },
+  "routerMiddleware": [],
+  "routes": [
+    {
+      "id": "stylesheet",
+      "summary": "Serve the console stylesheet.",
+      "methods": ["GET"],
+      "path": "/_assets/console.css",
+      "handler": ["::ttrek::web::console::stylesheet"]
+    },
+    {
+      "id": "home",
+      "summary": "Read authorized console tools.",
+      "methods": [
+        "GET"
+      ],
+      "path": "",
+      "access": {
+        "signedIn": true
+      },
+      "handler": [
+        "::ttrek::web::console::page",
+        {
+          "bind": "config"
+        }
+      ]
+    },
+    {
+      "id": "home.slash",
+      "summary": "Read authorized console tools.",
+      "methods": [
+        "GET"
+      ],
+      "path": "/",
+      "access": {
+        "signedIn": true
+      },
+      "handler": [
+        "::ttrek::web::console::page",
+        {
+          "bind": "config"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "summary": "Read authorized console tools.",
+      "methods": [
+        "GET"
+      ],
+      "path": "/widgets/:namespace/:widget",
+      "access": {
+        "signedIn": true
+      },
+      "handler": [
+        "::ttrek::web::console::page",
+        {
+          "bind": "config"
+        }
+      ]
+    }
+  ],
+  "extensionPoints": {
+    "console/@mount": "dashboard"
+  },
+  "placements": [
+    {
+      "route": "home",
+      "into": [
+        "user/menu.links",
+        "user/account_actions.links"
+      ],
+      "labelKey": "admin_console:dashboard",
+      "order": 10
+    }
+  ],
+  "cdn": {"files": ["assets/console.css"]}
+}

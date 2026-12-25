@@ -1,0 +1,35 @@
+{
+  "name": "ttrek-web-admin-console",
+  "version": "0.2.1",
+  "description": "Role-specific dashboards composed from mounted widgets and application routes.",
+  "dependencies": {
+    "ttrek-web-core": "^0.3.3",
+    "ttrek-web-user": "^3.0.5",
+    "ttrek-web-widgets": "^0.2.1"
+  },
+  "build": {
+    "default": [
+      {
+        "cmd": "cd"
+      },
+      {
+        "cmd": "cmake_config",
+        "options": [
+          {
+            "name": "BUILD_TESTING",
+            "value": "OFF"
+          }
+        ]
+      },
+      {
+        "cmd": "cmake_install",
+        "config": "Release"
+      }
+    ]
+  },
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "tpersist-sqlite": "^0.1.9",
+    "tsession-sqlite": "^1.0.2"
+  }
+}

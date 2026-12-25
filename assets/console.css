@@ -1,0 +1,66 @@
+.ttrek-console {
+  --console-ink: #20342b;
+  --console-muted: #52665a;
+  --console-accent: #235a41;
+  --console-canvas: #f5f7f4;
+  --console-surface: #fff;
+  --console-line: #d3ded5;
+  --console-radius: .7rem;
+  --console-gap: 1rem;
+  margin: 0;
+  background: var(--console-canvas);
+  color: var(--console-ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.ttrek-console main, .ttrek-console > footer {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.ttrek-console main > nav a, .ttrek-console .console-detail a { color: var(--console-accent); text-underline-offset: .2em; }
+.ttrek-console main > nav a { display: inline-flex; gap: .5em; align-items: center; min-height: 2.75rem; }
+.ttrek-console h1 { margin: .4rem 0 1.4rem; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.03em; }
+.ttrek-console h2 { font-size: 1.17rem; line-height: 1.35; }
+.ttrek-console .console-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-block: .4rem 1.4rem; }
+.ttrek-console .console-heading h1 { margin: 0; }
+.ttrek-console .widget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--console-gap); }
+.ttrek-console .widget-panel, .ttrek-console .console-detail {
+  background: var(--console-surface);
+  border: 1px solid var(--console-line);
+  border-radius: var(--console-radius);
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ttrek-console .widget-panel > header h2 { flex: 1 1 auto; margin: 0; }
+.ttrek-console .widget-panel > header h2 a { display: flex; gap: .65em; align-items: center; padding-block: .45rem; color: var(--console-accent); text-decoration: none; }
+.ttrek-console .widget-panel > header h2 a::after { content: ""; flex: none; width: .38em; height: .38em; border-block-start: 2px solid; border-inline-end: 2px solid; transform: rotate(45deg); }
+.ttrek-console .widget-panel > header h2 a:dir(rtl)::after { transform: rotate(-45deg); }
+.ttrek-console .widget-panel > header h2 a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .23em; }
+.ttrek-console .widget-panel:has(> header h2 a:is(:hover, :focus-visible)) { border-color: var(--console-accent); }
+.ttrek-console :focus-visible { outline: 3px solid var(--console-accent); outline-offset: 3px; }
+.ttrek-console .console-detail > :first-child, .ttrek-console .console-section > h2 { margin-block-start: 0; }
+.ttrek-console .console-detail .user-admin { max-width: none; margin: 0; padding: 0; }
+.ttrek-console .console-section { margin-top: 1.5rem; border-top: 1px solid var(--console-line); padding-top: 1.25rem; }
+.ttrek-console .console-form, .ttrek-console .console-grants li { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .85rem; margin-block: .85rem; }
+.ttrek-console .console-form label { display: grid; gap: .3rem; max-width: 100%; color: var(--console-muted); }
+.ttrek-console .console-form input, .ttrek-console .console-form button, .ttrek-console .console-grants button {
+  box-sizing: border-box; max-width: 100%; min-height: 2.65rem; padding: .5rem .75rem;
+  border: 1px solid var(--console-line); border-radius: .4rem; background: var(--console-surface); color: var(--console-ink); font: inherit;
+}
+.ttrek-console .console-form button { background: var(--console-accent); color: var(--console-surface); border-color: var(--console-accent); cursor: pointer; }
+.ttrek-console .console-form .console-danger, .ttrek-console .console-grants button { color: #842d2c; border-color: #dbb8b2; background: var(--console-surface); cursor: pointer; }
+.ttrek-console .console-grants { padding: 0; }
+.ttrek-console .console-grants li { align-items: center; }
+.ttrek-console .console-section summary { cursor: pointer; }
+.ttrek-console .console-table { max-width: 100%; overflow-x: auto; }
+.ttrek-console .console-table table { width: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+.ttrek-console .console-table :is(th, td) { padding: .65rem .85rem; border-bottom: 1px solid var(--console-line); text-align: start; vertical-align: top; }
+.ttrek-console .console-table thead { background: var(--console-canvas); color: var(--console-muted); }
+.ttrek-console .console-metrics { display: flex; flex-wrap: wrap; gap: var(--console-gap) 3rem; }
+.ttrek-console .console-metrics dt { color: var(--console-muted); }
+.ttrek-console .console-metrics dd { margin: 0; font-size: 1.45rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width: 44rem) {
+  .ttrek-console .widget-grid { grid-template-columns: minmax(0, 1fr); }
+}
